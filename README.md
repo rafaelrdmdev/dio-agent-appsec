@@ -57,8 +57,39 @@ Fale naturalmente, com as suas palavras. Nas primeiras vezes, vale usar um dos [
 | [Pesquisa na web](skills/web-search/SKILL.md) | Responde dúvidas atuais (versões, lançamentos, mercado) com fontes citadas | "Qual a versão estável do Node hoje?" |
 | [Revisão de portfólio](skills/portfolio-review/SKILL.md) | Dá feedback sobre o seu portfólio e GitHub antes de buscar vagas | "O que falta no meu GitHub para uma vaga júnior?" |
 | [Caminho AI Builder](skills/ai-builder-path/SKILL.md) | Ajuda você a escolher o próximo passo na Carreira AI Builder | "Qual Formação AI Builder combina comigo?" |
+| [Análise de vulnerabilidades](skills/vulnerability-analysis/SKILL.md) | Analisa falhas de segurança como um profissional de AppSec, mede o risco e orienta a correção | "Esse login está seguro?" |
 
 A pesquisa na web usa a busca do seu harness. Se ele não tiver busca própria, veja [como conectar o You.com](docs/youcom-mcp.md), que tem uma opção gratuita.
+
+---
+
+## 🔐 Especialização: mentor de AppSec (este fork)
+
+Este repositório é uma evolução do DIO Agent para o **Desafio de Projeto de Cibersegurança (DIO)**. A ideia foi transformar o mentor de estudos em um **mentor de segurança de aplicações (AppSec)**: em vez de responder direto, ele analisa uma vulnerabilidade com você do jeito que um profissional faria — entende o contexto, mede o risco e orienta a correção.
+
+**Por que essa especialização:** segurança é a área que estou estudando, e o que mais aprendi é que um bom profissional **pergunta antes de agir** e **mede o risco** em vez de sair rodando comando. Quis um agente que ensinasse exatamente essa postura.
+
+**Arquivos que criei ou alterei:**
+
+| Arquivo | O que é | Novo/alterado |
+|---|---|---|
+| `skills/vulnerability-analysis/SKILL.md` | O roteiro que o agente segue para analisar uma falha | **novo** |
+| `skills/vulnerability-analysis/README.md` | Explica a skill para pessoas | **novo** |
+| `agent/knowledge/security-basics.md` | Conceitos: vulnerabilidade, ameaça, risco, tríade CIA e boas práticas | **novo** |
+| `agent/persona.md` | Ganhou a seção "Faceta de segurança (AppSec)" | alterado |
+| `AGENTS.md` | A skill entrou na tabela de skills e o conhecimento na base | alterado |
+| `laboratorio/app_vulneravel.py` e `app_seguro.py` | Código de teste: um login com SQL Injection e a versão corrigida | **novo** |
+
+**A melhoria que escolhi:** fazer a análise sair **sempre no mesmo formato** — impacto, probabilidade e severidade, mais a tríade CIA. Isso tira a avaliação do "achismo" e deixa dois achados comparáveis lado a lado, como num relatório de segurança de verdade.
+
+**Como rodar e testar:**
+
+1. Abra esta pasta (a que tem o `AGENTS.md`) no seu harness. Rode o `hermes` (ou outro) **num terminal aberto nesta pasta**, senão ele não acha os arquivos.
+2. Peça: *"Como especialista em AppSec, analise o `laboratorio/app_vulneravel.py`."* O agente identifica o SQL Injection, classifica o risco e cita a referência do MITRE ATT&CK.
+3. Troque pelo `laboratorio/app_seguro.py` e peça uma nova análise, para confirmar que a falha foi mitigada.
+4. Descreva um cenário (ex.: *"tenho um servidor Ubuntu de laboratório exposto na internet"*) e repare que o agente **pergunta o contexto antes de sugerir qualquer comando**.
+
+> Todos os testes usam apenas código e ambientes de laboratório, do próprio autor. A skill é **defensiva**: nunca gera exploração para uso contra terceiros.
 
 ---
 
